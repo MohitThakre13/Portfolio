@@ -1,0 +1,17 @@
+name: CI                      # the name shown on GitHub
+on:
+  pull_request:               # run on every pull request
+  push:
+    branches: [main]          # and on every push to main
+jobs:
+  build:                      # the check's name, which you'll add to the ruleset later
+    runs-on: ubuntu-latest    # GitHub runs it on a Linux machine
+    steps:
+      - uses: actions/checkout@v4       # download your code
+      - uses: actions/setup-node@v4     # install Node
+        with:
+          node-version: 22
+          cache: npm                    # reuse packages, so later runs are faster
+      - run: npm ci                     # install packages exactly as in package-lock.json
+      - run: npm run lint               # check the code
+      - run: npm run build              # make sure the site builds
