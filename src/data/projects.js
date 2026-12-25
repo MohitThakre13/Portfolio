@@ -24,3 +24,21 @@ export const projects = [
     featured: false,
   },
 ];
+
+
+export const clientWork = [
+  {
+    id: "client-one",
+    client: "Local business",
+    title: "Project name",
+    problem: "What the client was struggling with.",
+    result: "The measurable outcome, like faster bookings or more enquiries.",
+  },
+  {
+    id: "client-two",
+    client: "Startup",
+    title: "Project name",
+    problem: "What the client was struggling with.",
+    result: "The measurable outcome.",
+  },
+];
